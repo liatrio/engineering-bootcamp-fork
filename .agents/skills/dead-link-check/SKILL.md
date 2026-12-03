@@ -1,6 +1,6 @@
 ---
 name: dead-link-check
-description: Audit external links in docs/ for dead, redirected, or migrated URLs, then propose or apply fixes. Use when checking docs for dead links or broken sources.
+description: Audit external links in docs/ for dead, redirected, or migrated URLs, then propose or apply fixes. Use when checking docs for dead links or broken sources. frfr
 ---
 
 # Dead Link Check
