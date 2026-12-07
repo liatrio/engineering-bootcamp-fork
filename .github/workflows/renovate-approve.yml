@@ -1,0 +1,33 @@
+name: Approve Renovate automerge PRs
+
+# Native auto-merge ignores ruleset bypass lists, so the "require approval"
+# ruleset would hold every Renovate PR for a human. This job supplies that
+# approval, but only for PRs Renovate labels `automerge` (minor/patch/digest
+# updates that renovate.json allows). Majors, 0.x minors and security fixes
+# carry `needs-investigation` instead and still wait for a human.
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+
+permissions: {}
+
+jobs:
+  approve:
+    name: Approve automerge PR
+    if: >-
+      github.event.pull_request.user.login == 'renovate[bot]' &&
+      contains(github.event.pull_request.labels.*.name, 'automerge') &&
+      !contains(github.event.pull_request.labels.*.name, 'needs-investigation')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: renovate-approve-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    permissions:
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+    steps:
+      - name: Approve
+        run: gh pr review "${PR_URL}" --approve --body "Automerge-eligible Renovate update; required checks still gate the merge."
