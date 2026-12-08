@@ -59,7 +59,7 @@
     "@babel/preset-env": "^8.0.0",
     "@babel/preset-typescript": "^8.0.7",
     "@biomejs/biome": "2.6.8",
-    "@playwright/test": "1.64.1",
+    "@playwright/test": "1.65.1",
     "@types/node": "^25.9.12",
     "babel-loader": "^10.0.0",
     "cspell": "^10.0.0",
