@@ -57,6 +57,13 @@
       "labels": ["dependencies", "needs-investigation"]
     }
   ],
+  "transitiveRemediation": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"],
+    "automerge": false,
+    "labels": ["dependencies", "needs-investigation"]
+  },
   "vulnerabilityAlerts": {
     "enabled": true,
     "automerge": false,
