@@ -58,6 +58,7 @@
     }
   ],
   "vulnerabilityAlerts": {
+    "enabled": true,
     "automerge": false,
     "labels": ["security", "needs-investigation"]
   }
