@@ -117,5 +117,3 @@ Here is an example of a 3 column layout
 
 </div></div>
 ```
-
-<!-- pages positive control -->
